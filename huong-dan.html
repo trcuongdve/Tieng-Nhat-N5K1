@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hướng Dẫn Sử Dụng – Lớp Tiếng Nhật N5 K1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --red:#e63946;--red-dark:#c1121f;--red-soft:#fff0f1;
+      --bg:#f4f6fb;--surface:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#e8eaef;
+    }
+    body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+    /* HEADER */
+    header{
+      background:linear-gradient(120deg,var(--red-dark),var(--red) 60%,#ff6b6b);
+      color:#fff;padding:28px 40px;text-align:center;
+      box-shadow:0 2px 12px rgba(193,18,31,.3);
+    }
+    header h1{font-size:1.8rem;font-weight:900;letter-spacing:.5px}
+    header p{font-size:.9rem;opacity:.88;margin-top:6px}
+
+    .wrap{max-width:860px;margin:36px auto;padding:0 20px 60px}
+
+    /* INTRO CARD */
+    .intro{
+      background:var(--surface);border-radius:16px;padding:28px 32px;
+      margin-bottom:32px;box-shadow:0 2px 16px rgba(0,0,0,.07);
+      border-left:5px solid var(--red);
+    }
+    .intro p{font-size:.95rem;line-height:1.8;color:var(--muted)}
+    .intro strong{color:var(--text)}
+
+    /* SECTION TITLE */
+    .sec-title{
+      display:flex;align-items:center;gap:10px;
+      font-size:1.15rem;font-weight:800;color:var(--text);
+      margin:32px 0 16px;
+    }
+    .sec-title .ico{
+      background:var(--red);color:#fff;width:34px;height:34px;
+      border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:1rem;flex-shrink:0;
+    }
+
+    /* STEP CARDS */
+    .steps{display:flex;flex-direction:column;gap:14px}
+    .step{
+      background:var(--surface);border-radius:14px;
+      border:1px solid var(--border);overflow:hidden;
+      box-shadow:0 1px 8px rgba(0,0,0,.05);
+      display:flex;
+    }
+    .step-num{
+      background:var(--red-soft);color:var(--red);
+      font-size:1.6rem;font-weight:900;
+      min-width:60px;display:flex;align-items:center;justify-content:center;
+      border-right:1px solid var(--border);flex-shrink:0;
+    }
+    .step-body{padding:16px 20px}
+    .step-body h3{font-size:.97rem;font-weight:700;color:var(--text);margin-bottom:5px}
+    .step-body p{font-size:.87rem;color:var(--muted);line-height:1.7}
+    .step-body .tag{
+      display:inline-block;background:var(--red-soft);color:var(--red);
+      border:1px solid #fcc;border-radius:6px;padding:2px 10px;
+      font-size:.75rem;font-weight:700;margin-right:4px;margin-top:4px;
+    }
+
+    /* FEATURE GRID */
+    .feat-grid{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;
+    }
+    .feat{
+      background:var(--surface);border-radius:14px;padding:20px;
+      border:1px solid var(--border);box-shadow:0 1px 8px rgba(0,0,0,.05);
+    }
+    .feat-icon{font-size:2rem;margin-bottom:10px}
+    .feat-name{font-weight:700;font-size:.95rem;color:var(--text);margin-bottom:6px}
+    .feat-desc{font-size:.83rem;color:var(--muted);line-height:1.6}
+
+    /* TIMELINE */
+    .timeline{display:flex;flex-direction:column;gap:0}
+    .tl-item{display:flex;gap:16px;padding-bottom:20px;position:relative}
+    .tl-item:last-child{padding-bottom:0}
+    .tl-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+    .tl-dot{
+      width:36px;height:36px;border-radius:50%;
+      background:var(--red);color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1rem;flex-shrink:0;z-index:1;
+    }
+    .tl-line{width:2px;background:var(--border);flex:1;margin:4px 0}
+    .tl-item:last-child .tl-line{display:none}
+    .tl-body{padding-top:4px}
+    .tl-time{font-size:.75rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+    .tl-title{font-weight:700;font-size:.93rem;color:var(--text);margin-bottom:3px}
+    .tl-desc{font-size:.83rem;color:var(--muted);line-height:1.6}
+
+    /* NOTE BOX */
+    .note{
+      background:linear-gradient(135deg,#fff8e1,#fff3cd);
+      border:1px solid #ffe082;border-radius:12px;
+      padding:18px 22px;margin-top:28px;
+      display:flex;gap:14px;align-items:flex-start;
+    }
+    .note-icon{font-size:1.8rem;flex-shrink:0}
+    .note-body p{font-size:.87rem;color:#856404;line-height:1.7}
+    .note-body strong{color:#6d4c00}
+
+    /* BACK BUTTON */
+    .back-wrap{text-align:center;margin-top:36px}
+    .back-btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:13px 32px;background:var(--red);color:#fff;
+      border-radius:999px;text-decoration:none;font-weight:700;font-size:1rem;
+      box-shadow:0 4px 14px rgba(230,57,70,.35);transition:all .2s;
+    }
+    .back-btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+
+    @media(max-width:560px){
+      header h1{font-size:1.3rem}
+      .wrap{padding:0 14px 40px}
+      .step-num{min-width:44px;font-size:1.2rem}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>&#128218; Hướng Dẫn Sử Dụng Trang Web</h1>
+  <p>Lớp Tiếng Nhật N5 – K1 &nbsp;·&nbsp; Giáo viên Tr. Cường</p>
+</header>
+
+<div class="wrap">
+
+  <!-- GIỚI THIỆU -->
+  <div class="intro">
+    <p>Trang web lớp học là nơi tập trung toàn bộ thông tin: <strong>thông báo, lịch học, bài tập về nhà, tài liệu và bảng chữ cái</strong>. Các bạn vào trang này mỗi buổi học để cập nhật thông tin mới nhất từ giáo viên.</p>
+  </div>
+
+  <!-- CÁC TÍNH NĂNG -->
+  <div class="sec-title"><div class="ico">&#9733;</div> Các tính năng trên trang</div>
+  <div class="feat-grid">
+
+    <div class="feat">
+      <div class="feat-icon">&#128276;</div>
+      <div class="feat-name">Thông Báo</div>
+      <div class="feat-desc">Xem các thông báo từ giáo viên. Link Google Meet sẽ <strong>tự động hiện lúc 17:50</strong> mỗi buổi học.</div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-icon">&#128221;</div>
+      <div class="feat-name">Bài Tập Về Nhà</div>
+      <div class="feat-desc">Bài tập được mở sau <strong>18:45</strong>. Làm bài, điền đáp án rồi <strong>chụp màn hình nộp</strong> trước Chủ Nhật. Sau deadline tự khoá.</div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-icon">&#128196;</div>
+      <div class="feat-name">Chuẩn Bị Bài</div>
+      <div class="feat-desc">Xem trước nội dung cần chuẩn bị cho từng buổi học để không bị bỡ ngỡ.</div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-icon">&#9999;</div>
+      <div class="feat-name">Luyện Tập</div>
+      <div class="feat-desc">Bài luyện tập sẽ được mở sau mỗi buổi học. Giáo viên sẽ thông báo khi có.</div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-icon">&#128194;</div>
+      <div class="feat-name">Tài Liệu</div>
+      <div class="feat-desc">Tải giáo trình, file nghe, bảng chữ cái in sẵn. Một số tài liệu chỉ mở sau <strong>18:45</strong>.</div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-icon">あ / ア</div>
+      <div class="feat-name">Bảng Chữ Cái</div>
+      <div class="feat-desc">Xem đầy đủ Hiragana & Katakana. <strong>Bấm vào từng chữ</strong> để nghe phát âm và xem hướng dẫn cách viết.</div>
+    </div>
+
+  </div>
+
+  <!-- HƯỚNG DẪN TỪNG BƯỚC -->
+  <div class="sec-title"><div class="ico">&#9654;</div> Cách sử dụng từng bước</div>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Mở trang web trước buổi học</h3>
+        <p>Vào tab <span class="tag">&#128196; Chuẩn Bị Bài</span> để xem nội dung cần chuẩn bị. Chuẩn bị tập, viết và xem trước chữ cái được yêu cầu.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Vào phòng học lúc 17:50</h3>
+        <p>Vào tab <span class="tag">&#128276; Thông Báo</span> — lúc <strong>17:50</strong> sẽ tự hiện banner xanh với nút <strong>"Vào Google Meet"</strong>. Bấm vào đó để vào phòng học.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Học bảng chữ cái trong buổi</h3>
+        <p>Dùng tab <span class="tag">あ Hiragana</span> hoặc <span class="tag">ア Katakana</span> để theo dõi. Bấm vào từng chữ để nghe phát âm và xem cách viết từng nét.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Tải tài liệu sau 18:45</h3>
+        <p>Vào tab <span class="tag">&#128194; Tài Liệu</span> sau <strong>18:45</strong> để tải file bài tập viết và mẹo nhớ chữ cái. Tài liệu tự do (giáo trình, file nghe) tải được bất cứ lúc nào.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h3>Làm bài tập về nhà</h3>
+        <p>Vào tab <span class="tag">&#128221; Bài Tập Về Nhà</span> sau <strong>18:45</strong>. Đọc đề, điền đáp án vào từng ô. Làm xong <strong>chụp màn hình</strong> và gửi cho giáo viên qua Zalo / nhóm lớp trước <strong>Chủ Nhật</strong>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h3>Nộp bài đúng hạn</h3>
+        <p>Hạn nộp là <strong>23:59 Chủ Nhật</strong> tuần có buổi học. Sau deadline bài tập tự khoá, không vào làm được nữa. Nếu có vấn đề liên hệ giáo viên sớm nhé!</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LỊCH TRÌNH BUỔI HỌC -->
+  <div class="sec-title"><div class="ico">&#128197;</div> Lịch trình một buổi học</div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">&#128205;</div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">Trước buổi học</div>
+        <div class="tl-title">Chuẩn bị bài</div>
+        <div class="tl-desc">Xem tab Chuẩn Bị Bài, chuẩn bị tập viết và xem trước chữ cái.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">&#127909;</div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">17:50</div>
+        <div class="tl-title">Link Meet mở</div>
+        <div class="tl-desc">Banner xanh hiện trong tab Thông Báo, bấm vào vào phòng học.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">&#127979;</div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">18:00 – 18:45</div>
+        <div class="tl-title">Học nửa buổi đầu</div>
+        <div class="tl-desc">Học bảng chữ cái với giáo viên, dùng tab Hiragana / Katakana để theo dõi.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">&#128274;</div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">18:45</div>
+        <div class="tl-title">Tài liệu & Bài tập mở</div>
+        <div class="tl-desc">Tab Tài Liệu và Bài Tập Về Nhà tự động mở. Tải tài liệu và xem đề bài.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">&#127937;</div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">19:30</div>
+        <div class="tl-title">Kết thúc buổi học</div>
+        <div class="tl-desc">Link Meet tự ẩn sau 19:30. Về nhà làm bài tập và nộp trước Chủ Nhật.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">&#128683;</div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">Chủ Nhật 23:59</div>
+        <div class="tl-title">Hết hạn nộp bài</div>
+        <div class="tl-desc">Bài tập tự khoá. Đảm bảo đã chụp màn hình và gửi cho giáo viên trước giờ này.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINH HỌA CÁCH LÀM BÀI -->
+  <div class="sec-title"><div class="ico">&#128221;</div> Minh họa cách làm bài tập</div>
+
+  <div style="background:var(--surface);border-radius:16px;border:1px solid var(--border);padding:26px 28px;box-shadow:0 2px 16px rgba(0,0,0,.07);margin-bottom:14px">
+
+    <!-- Intro -->
+    <div style="background:var(--red-soft);border:1px solid #fcc;border-radius:10px;padding:12px 16px;margin-bottom:22px;font-size:.88rem;color:#c1121f;line-height:1.6">
+      &#128161; <strong>Thử làm thật:</strong> Bên dưới là ví dụ mẫu của Phần A và Phần B. Bạn hãy điền đáp án vào ô rồi bấm <strong>"Kiểm tra"</strong> để xem đúng sai — giống hệt cách làm bài thật.
+    </div>
+
+    <!-- PHẦN A DEMO -->
+    <div style="margin-bottom:28px">
+      <div style="font-weight:800;font-size:1rem;color:#1a5f7a;margin-bottom:4px">&#11088; Phần A — Chọn chữ đúng theo cách đọc</div>
+      <div style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Đọc âm romaji, chọn đáp án đúng: <strong>a</strong>, <strong>b</strong> hoặc <strong>c</strong> rồi điền vào ô.</div>
+
+      <div style="background:#f0faff;border:2px solid #a8d8ea;border-radius:12px;padding:16px 18px">
+
+        <!-- Ví dụ câu 1 -->
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06);flex-wrap:wrap">
+          <span style="font-weight:700;min-width:28px;color:var(--muted);font-size:1rem">VD)</span>
+          <span style="font-weight:700;font-size:1.05rem;min-width:40px">shi</span>
+          <span style="color:#aaa">→</span>
+          <span style="margin-left:6px"><span style="color:var(--muted);font-size:.85rem">a.</span> <span style="font-size:1.4rem">し</span></span>
+          <span style="margin-left:6px"><span style="color:var(--muted);font-size:.85rem">b.</span> <span style="font-size:1.4rem">す</span></span>
+          <span style="margin-left:6px"><span style="color:var(--muted);font-size:.85rem">c.</span> <span style="font-size:1.4rem">さ</span></span>
+          <span style="margin-left:10px;font-size:.82rem;color:#1a7a3a;font-weight:700">→ Đáp án: <strong>a</strong> (vì し đọc là "shi")</span>
+        </div>
+
+        <!-- Câu thử 1 -->
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06);flex-wrap:wrap">
+          <span style="font-weight:700;min-width:28px;color:var(--muted);font-size:1rem">1)</span>
+          <span style="font-weight:700;font-size:1.05rem;min-width:40px">ka</span>
+          <span style="color:#aaa">→</span>
+          <span style="margin-left:6px"><span style="color:var(--muted);font-size:.85rem">a.</span> <span style="font-size:1.4rem">き</span></span>
+          <span style="margin-left:6px"><span style="color:var(--muted);font-size:.85rem">b.</span> <span style="font-size:1.4rem">か</span></span>
+          <span style="margin-left:6px"><span style="color:var(--muted);font-size:.85rem">c.</span> <span style="font-size:1.4rem">こ</span></span>
+          <span style="margin-left:8px;display:flex;align-items:center;gap:6px">
+            <input id="demoA1" type="text" maxlength="1" placeholder="a/b/c"
+              style="width:60px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;text-align:center;outline:none"
+              onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/>
+            <span id="demoA1-result" style="font-size:1.1rem"></span>
+          </span>
+        </div>
+
+        <!-- Câu thử 2 -->
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap">
+          <span style="font-weight:700;min-width:28px;color:var(--muted);font-size:1rem">2)</span>
+          <span style="font-weight:700;font-size:1.05rem;min-width:40px">o</span>
+          <span style="color:#aaa">→</span>
+          <span style="margin-left:6px"><span style="color:var(--muted);font-size:.85rem">a.</span> <span style="font-size:1.4rem">あ</span></span>
+          <span style="margin-left:6px"><span style="color:var(--muted);font-size:.85rem">b.</span> <span style="font-size:1.4rem">お</span></span>
+          <span style="margin-left:6px"><span style="color:var(--muted);font-size:.85rem">c.</span> <span style="font-size:1.4rem">う</span></span>
+          <span style="margin-left:8px;display:flex;align-items:center;gap:6px">
+            <input id="demoA2" type="text" maxlength="1" placeholder="a/b/c"
+              style="width:60px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;text-align:center;outline:none"
+              onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/>
+            <span id="demoA2-result" style="font-size:1.1rem"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN B DEMO -->
+    <div style="margin-bottom:24px">
+      <div style="font-weight:800;font-size:1rem;color:#1a5c3a;margin-bottom:4px">&#9998; Phần B — Nối chữ với cách đọc</div>
+      <div style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Nhìn chữ bên trái, tìm cách đọc đúng bên phải, điền chữ cái tương ứng (A–G).</div>
+
+      <div style="background:#f0fff8;border:2px solid #a8e6cf;border-radius:12px;padding:16px 18px">
+
+        <!-- Ví dụ -->
+        <div style="font-size:.82rem;color:#1a5c3a;margin-bottom:12px;padding:8px 12px;background:#c8f7e0;border-radius:8px">
+          &#128218; <strong>Ví dụ:</strong> Nếu câu 1 là <span style="font-size:1.1rem;font-weight:700">あ</span> → bạn tìm bên phải thấy <strong>C. a</strong> → điền <strong>C</strong> vào ô câu 1.
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+
+          <!-- Cột trái: chữ cần nối -->
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Chữ</div>
+
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-weight:700;color:var(--muted);min-width:20px">1)</span>
+              <span style="background:#fff;border:1.5px solid #a8d8ea;border-radius:8px;padding:5px 16px;font-size:1.4rem">け</span>
+              <span style="display:flex;align-items:center;gap:6px">
+                <input id="demoB1" type="text" maxlength="1" placeholder="A-E"
+                  style="width:55px;padding:7px 8px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;text-align:center;outline:none"
+                  onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/>
+                <span id="demoB1-result" style="font-size:1.1rem"></span>
+              </span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-weight:700;color:var(--muted);min-width:20px">2)</span>
+              <span style="background:#fff;border:1.5px solid #a8d8ea;border-radius:8px;padding:5px 16px;font-size:1.4rem">う</span>
+              <span style="display:flex;align-items:center;gap:6px">
+                <input id="demoB2" type="text" maxlength="1" placeholder="A-E"
+                  style="width:55px;padding:7px 8px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;text-align:center;outline:none"
+                  onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/>
+                <span id="demoB2-result" style="font-size:1.1rem"></span>
+              </span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-weight:700;color:var(--muted);min-width:20px">3)</span>
+              <span style="background:#fff;border:1.5px solid #a8d8ea;border-radius:8px;padding:5px 16px;font-size:1.4rem">さ</span>
+              <span style="display:flex;align-items:center;gap:6px">
+                <input id="demoB3" type="text" maxlength="1" placeholder="A-E"
+                  style="width:55px;padding:7px 8px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;text-align:center;outline:none"
+                  onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/>
+                <span id="demoB3-result" style="font-size:1.1rem"></span>
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Cột phải: đáp án để nối -->
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Cách đọc</div>
+            <div style="background:#fff;border:1.5px solid #a8e6cf;border-radius:8px;padding:7px 18px;font-weight:700;font-size:.95rem;display:inline-block">A. sa</div>
+            <div style="background:#fff;border:1.5px solid #a8e6cf;border-radius:8px;padding:7px 18px;font-weight:700;font-size:.95rem;display:inline-block">B. u</div>
+            <div style="background:#fff;border:1.5px solid #a8e6cf;border-radius:8px;padding:7px 18px;font-weight:700;font-size:.95rem;display:inline-block">C. so</div>
+            <div style="background:#fff;border:1.5px solid #a8e6cf;border-radius:8px;padding:7px 18px;font-weight:700;font-size:.95rem;display:inline-block">D. ke</div>
+            <div style="background:#fff;border:1.5px solid #a8e6cf;border-radius:8px;padding:7px 18px;font-weight:700;font-size:.95rem;display:inline-block">E. ki</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NÚT KIỂM TRA -->
+    <div style="text-align:center;margin-top:8px">
+      <button onclick="checkDemo()"
+        style="padding:13px 36px;background:var(--red);color:#fff;border:none;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(230,57,70,.3)">
+        &#10003; Kiểm tra đáp án
+      </button>
+    </div>
+    <div id="demo-summary" style="margin-top:14px;text-align:center;font-size:.95rem;font-weight:600;min-height:24px"></div>
+
+  </div>
+
+  <!-- LƯU Ý -->
+  <div class="note">
+    <div class="note-icon">&#128161;</div>
+    <div class="note-body">
+      <p><strong>Lưu ý quan trọng:</strong> Trang web hoạt động dựa trên đồng hồ máy tính / điện thoại của bạn. Hãy đảm bảo thiết bị của bạn đang đúng giờ. Nếu gặp sự cố hoặc không thấy bài tập, hãy <strong>tải lại trang (F5)</strong> hoặc liên hệ giáo viên qua Zalo nhóm lớp.</p>
+    </div>
+  </div>
+
+  <!-- NÚT QUAY LẠI -->
+  <div class="back-wrap">
+    <a href="index.html" class="back-btn">&#8592; Quay lại trang lớp học</a>
+  </div>
+
+</div>
+
+<footer style="background:#fff;border-top:1px solid #e8eaef;text-align:center;padding:14px;font-size:.78rem;color:#9ca3af">
+  &copy; 2026 Bản quyền thuộc về <strong style="color:#333">Giáo viên Tr. Cường</strong> &mdash; Lớp Tiếng Nhật N5 K1
+</footer>
+
+<script>
+// Đáp án demo
+var answersA = { demoA1:'b', demoA2:'b' };
+var answersB = { demoB1:'D', demoB2:'B', demoB3:'A' };
+
+function checkDemo() {
+  var correct = 0, total = 5;
+
+  function check(id, ans) {
+    var inp = document.getElementById(id);
+    var res = document.getElementById(id+'-result');
+    if (!inp || !res) return;
+    var val = inp.value.trim().toLowerCase();
+    var ok  = val === ans.toLowerCase();
+    if (ok) {
+      res.textContent = '✅';
+      inp.style.borderColor = '#2dc653';
+      inp.style.background  = '#e8faf0';
+      correct++;
+    } else if (val === '') {
+      res.textContent = '⬜';
+      inp.style.borderColor = '#e8eaef';
+    } else {
+      res.textContent = '❌';
+      inp.style.borderColor = '#e63946';
+      inp.style.background  = '#fdecea';
+    }
+  }
+
+  Object.keys(answersA).forEach(function(k){ check(k, answersA[k]); });
+  Object.keys(answersB).forEach(function(k){ check(k, answersB[k]); });
+
+  var filled = ['demoA1','demoA2','demoB1','demoB2','demoB3']
+    .filter(function(k){ return document.getElementById(k).value.trim() !== ''; }).length;
+
+  var sum = document.getElementById('demo-summary');
+  if (filled === 0) {
+    sum.textContent = '⚠️ Hãy điền đáp án trước khi kiểm tra!';
+    sum.style.color = '#856404';
+  } else if (correct === total) {
+    sum.innerHTML = '🎉 Xuất sắc! Bạn làm đúng tất cả ' + total + '/' + total + ' câu!';
+    sum.style.color = '#1a7a3a';
+  } else {
+    sum.innerHTML = 'Đúng <strong>' + correct + '</strong>/' + total + ' câu. Xem lại câu sai và thử lại nhé!';
+    sum.style.color = '#c1121f';
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiếng Nhật N5 – K1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:      #e63946;
+      --red-dark: #c1121f;
+      --red-soft: #fff0f1;
+      --red-border: #fcc;
+      --sidebar-w: 220px;
+      --bg:       #f4f6fb;
+      --surface:  #ffffff;
+      --text:     #1a1a2e;
+      --muted:    #6b7280;
+      --border:   #e8eaef;
+      --radius:   14px;
+      --shadow:   0 2px 16px rgba(0,0,0,0.07);
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(120deg, var(--red-dark) 0%, var(--red) 60%, #ff6b6b 100%);
+      color: #fff;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(193,18,31,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .header-flag { font-size: 2rem; line-height: 1; }
+    .header-title { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.3px; }
+    .header-sub   { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+    .header-badge {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== LAYOUT ===== */
+    .app { display: flex; flex: 1; height: calc(100vh - 64px); }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 12px;
+      gap: 4px;
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .nav-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #b0b7c3;
+      padding: 10px 10px 4px;
+      margin-top: 8px;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: left;
+      width: 100%;
+    }
+    .nav-btn .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; flex-shrink: 0; }
+    .nav-btn:hover { background: var(--red-soft); color: var(--red); }
+    .nav-btn.active { background: var(--red-soft); color: var(--red); font-weight: 700; }
+    .nav-btn.active .nav-icon { filter: none; }
+
+    /* ===== MAIN CONTENT ===== */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 36px;
+    }
+
+    /* ===== PANELS ===== */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ===== PAGE TITLE ===== */
+    .page-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-title span { font-size: 1.5rem; }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title .ct-icon { color: var(--red); }
+
+    /* ===== NOTICE LIST ===== */
+    .notice-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .notice-item {
+      display: flex; gap: 14px; padding: 16px 0;
+      border-bottom: 1px solid var(--border); align-items: flex-start;
+    }
+    .notice-item:last-child { border: none; padding-bottom: 0; }
+    .notice-item.highlight {
+      background: linear-gradient(135deg, #fff8e1, #fff3cd);
+      border: 1px solid #ffe082;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 4px;
+    }
+    .notice-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 1px; }
+    .notice-body { flex: 1; }
+    .notice-title { font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 5px; }
+    .notice-desc  { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+    .notice-date  { font-size: 0.75rem; color: #b0b7c3; margin-top: 5px; }
+    .meet-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 8px; padding: 8px 16px;
+      background: var(--red); color: #fff;
+      border-radius: 8px; text-decoration: none;
+      font-weight: 700; font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .meet-link:hover { background: var(--red-dark); }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center; padding: 52px 20px; color: #c5cad6;
+    }
+    .empty-state .ei { font-size: 3.5rem; margin-bottom: 12px; }
+    .empty-state .et { font-size: 1rem; font-weight: 600; color: #9ca3af; }
+    .empty-state .es { font-size: 0.85rem; margin-top: 6px; color: #b0b7c3; }
+
+    /* ===== SESSION BLOCKS ===== */
+    .session-block {
+      border: 1px solid var(--border); border-radius: 12px;
+      margin-bottom: 14px; overflow: hidden;
+    }
+    .session-block:last-child { margin-bottom: 0; }
+    .session-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 18px; background: #fafbfd;
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .session-num  { font-weight: 700; font-size: 0.92rem; color: var(--red); min-width: 56px; }
+    .session-date { font-size: 0.85rem; color: var(--muted); flex: 1; }
+    .session-tag  { font-size: 0.73rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .tag-upcoming { background: #fff3cd; color: #856404; }
+    .tag-pending  { background: #f0f0f0; color: #888; }
+    .tag-done     { background: #e8faf0; color: #1a7a3a; }
+    .session-body { padding: 16px 18px; }
+    .prep-list    { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .prep-item    { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; line-height: 1.5; }
+    .prep-icon    { font-size: 1.05rem; flex-shrink: 0; margin-top: 1px; }
+    .kana-pills   { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .kana-pill    {
+      background: var(--red-soft); border: 1px solid var(--red-border);
+      border-radius: 8px; padding: 6px 14px; font-size: 1.05rem; color: var(--text);
+    }
+    .kana-hint    { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+    /* ===== BÀI TẬP VỀ NHÀ ===== */
+    .hw-locked {
+      text-align:center; padding:52px 20px; color:#c5cad6;
+    }
+    .hw-header {
+      background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+      border-radius: 16px 16px 0 0;
+      padding: 22px 28px 18px;
+      text-align: center;
+      margin: -24px -24px 20px;
+    }
+    .hw-header-title {
+      font-size: 1.5rem; font-weight: 900; color: #fff;
+      text-transform: uppercase; letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .hw-header-sub {
+      font-size: 1rem; font-weight: 700; color: #ffd6d9;
+      margin-top: 4px;
+    }
+    .hw-goal {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px; padding: 6px 16px;
+      font-size: 0.82rem; color: #fff; margin-top: 10px;
+    }
+    .hw-deadline {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff3cd; border: 1px solid #ffe082;
+      border-radius: 8px; padding: 8px 16px;
+      font-size: 0.85rem; font-weight: 600; color: #856404;
+      margin-bottom: 20px;
+    }
+    .hw-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media(max-width:640px){ .hw-cols { grid-template-columns: 1fr; } }
+    .hw-section {
+      border: 2px solid #a8d8ea;
+      border-radius: 14px; overflow: hidden;
+      background: #f0faff;
+    }
+    .hw-section.green {
+      border-color: #a8e6cf;
+      background: #f0fff8;
+    }
+    .hw-section-head {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 18px;
+      background: #d4f1fb;
+      font-weight: 700; font-size: 1rem; color: #1a5f7a;
+      border-bottom: 1px solid #a8d8ea;
+    }
+    .hw-section.green .hw-section-head {
+      background: #c8f7e0; color: #1a5c3a;
+      border-bottom-color: #a8e6cf;
+    }
+    .hw-section-body { padding: 16px 18px; }
+    .hw-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+      font-size: 1.05rem;
+    }
+    .hw-row:last-child { border: none; }
+    .hw-num { font-weight: 700; min-width: 28px; color: var(--muted); font-size: 1rem; }
+    .hw-rom { font-weight: 700; min-width: 44px; color: var(--text); font-size: 1.05rem; }
+    .hw-arrow { color: #aaa; font-size: 1rem; }
+    .hw-opt { margin-left: 6px; }
+    .hw-opt .label { color: var(--muted); font-size: 0.88rem; margin-right: 3px; }
+    .hw-opt .kana  { font-size: 1.4rem; }
+    .hw-match-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+      font-size: 1rem; gap: 12px;
+    }
+    .hw-match-row:last-child { border: none; }
+    .hw-match-jp {
+      background: #fff; border: 1.5px solid #a8d8ea;
+      border-radius: 8px; padding: 6px 18px;
+      font-size: 1.5rem; min-width: 56px; text-align: center;
+    }
+    .hw-match-ans {
+      background: #fff; border: 1.5px solid #a8e6cf;
+      border-radius: 8px; padding: 6px 18px;
+      font-size: 1rem; font-weight: 700; min-width: 72px; text-align: center;
+    }
+    .hw-note {
+      font-size: 0.85rem; color: #e63946; font-style: italic;
+      text-align: center; margin-top: 4px;
+    }
+
+    /* ===== KANA GRID ===== */
+    .kana-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 10px;
+    }
+    .kana-cell {
+      background: var(--red-soft); border: 1px solid var(--red-border);
+      border-radius: 10px; padding: 12px 6px; text-align: center;
+      cursor: pointer; transition: all 0.18s; user-select: none;
+    }
+    .kana-cell:hover { background: #ffd6d9; transform: translateY(-3px); box-shadow: 0 4px 12px rgba(230,57,70,0.18); }
+    .kana-cell .jp  { font-size: 1.6rem; display: block; line-height: 1.2; }
+    .kana-cell .rom { font-size: 0.72rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+    /* ===== POPUP ===== */
+    .popup-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(3px);
+    }
+    .popup-overlay.open { display: flex; }
+    .popup {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 32px 36px 28px;
+      width: min(560px, 95vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+      position: relative;
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+    .popup-close {
+      position: absolute; top: 14px; right: 16px;
+      background: none; border: none;
+      font-size: 1.3rem; cursor: pointer; color: var(--muted);
+      line-height: 1;
+    }
+    .popup-close:hover { color: var(--red); }
+    .popup-row-label {
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--red); margin-bottom: 10px;
+    }
+
+    /* top row: big char + cách viết side by side */
+    .popup-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .popup-char {
+      font-size: 7rem; line-height: 1;
+      color: var(--text);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      min-width: 110px;
+      text-align: center;
+    }
+    .stroke-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 160px;
+      text-align: left;
+    }
+    .stroke-label {
+      font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+    .stroke-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+    .stroke-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .stroke-num {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .popup-rom {
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--red); margin-bottom: 4px;
+      letter-spacing: 2px;
+    }
+    .popup-type {
+      font-size: 0.82rem; color: var(--muted); margin-bottom: 16px;
+    }
+    .popup-siblings {
+      display: flex; gap: 8px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .sib-cell {
+      background: var(--red-soft); border: 1px solid var(--red-border);
+      border-radius: 8px; padding: 8px 12px; cursor: pointer;
+      transition: all 0.15s; min-width: 48px;
+    }
+    .sib-cell:hover { background: #ffd6d9; transform: scale(1.08); }
+    .sib-cell.current { background: var(--red); border-color: var(--red); }
+    .sib-cell.current .sj { color: #fff; }
+    .sib-cell.current .sr { color: rgba(255,255,255,0.8); }
+    .sj { font-size: 1.3rem; display: block; color: var(--text); }
+    .sr { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .btn-listen {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; background: var(--red); color: #fff;
+      border: none; border-radius: 999px; font-size: 1rem;
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(230,57,70,0.35);
+    }
+    .btn-listen:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { padding: 16px; }
+      .app { flex-direction: column; height: auto; }
+      .tabs-mobile {
+        display: flex; gap: 6px; flex-wrap: wrap;
+        padding: 12px 16px; background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .tab-m {
+        padding: 7px 14px; border: none; border-radius: 20px;
+        background: #f0f0f0; color: var(--muted);
+        font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      }
+      .tab-m.active { background: var(--red); color: #fff; }
+    }
+    @media (min-width: 769px) { .tabs-mobile { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="header-flag">&#127479;&#127477;</div>
+    <div>
+      <div class="header-title">Tiếng Nhật N5 – K1</div>
+      <div class="header-sub">Lớp Tiếng Nhật N5 – K1</div>
+    </div>
+  </div>
+  <div class="header-badge">&#127979; Lớp K1</div>
+  <a href="huong-dan.html" target="_blank" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.35);border-radius:20px;padding:5px 14px;font-size:0.78rem;font-weight:600;color:#fff;text-decoration:none;letter-spacing:0.5px">&#10067; Hướng dẫn</a>
+</header>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="nav-section-label">Lớp học</div>
+    <button class="nav-btn active" onclick="showTab('notice',this)">
+      <span class="nav-icon">&#128276;</span> Thông Báo
+    </button>
+    <button class="nav-btn" onclick="showTab('homework',this)">
+      <span class="nav-icon">&#128221;</span> Bài Tập Về Nhà
+    </button>
+    <button class="nav-btn" onclick="showTab('prepare',this)">
+      <span class="nav-icon">&#128196;</span> Chuẩn Bị Bài
+    </button>
+    <button class="nav-btn" onclick="showTab('quiz',this)">
+      <span class="nav-icon">&#9999;</span> Luyện Tập
+    </button>
+    <button class="nav-btn" onclick="showTab('docs',this)">
+      <span class="nav-icon">&#128194;</span> Tài Liệu
+    </button>
+    <div class="nav-section-label">Bảng chữ cái</div>
+    <button class="nav-btn" onclick="showTab('hiragana',this)">
+      <span class="nav-icon">あ</span> Hiragana
+    </button>
+    <button class="nav-btn" onclick="showTab('katakana',this)">
+      <span class="nav-icon">ア</span> Katakana
+    </button>
+  </nav>
+
+  <!-- MOBILE TABS -->
+  <div class="tabs-mobile">
+    <button class="tab-m active" onclick="showTab('notice',this)">&#128276; Thông Báo</button>
+    <button class="tab-m" onclick="showTab('homework',this)">&#128221; Bài Tập</button>
+    <button class="tab-m" onclick="showTab('prepare',this)">&#128196; Chuẩn Bị</button>
+    <button class="tab-m" onclick="showTab('quiz',this)">&#9999; Luyện Tập</button>
+    <button class="tab-m" onclick="showTab('docs',this)">&#128194; Tài Liệu</button>
+    <button class="tab-m" onclick="showTab('hiragana',this)">あ Hiragana</button>
+    <button class="tab-m" onclick="showTab('katakana',this)">ア Katakana</button>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ===== THÔNG BÁO ===== -->
+    <div id="tab-notice" class="panel active">
+      <div class="page-title"><span>&#128276;</span> Thông Báo</div>
+
+      <div class="card">
+        <!-- Meet notice (ẩn, JS tự hiện lúc 17:50) -->
+        <li class="notice-item highlight" id="meet-notice" style="display:none;list-style:none">
+          <div class="notice-icon">&#127916;</div>
+          <div class="notice-body">
+            <div class="notice-title">&#128994; Phòng học đã mở — vào ngay nhé!</div>
+            <div class="notice-desc">Buổi học bắt đầu lúc <strong>18:00</strong>. Link mở từ 17:50.</div>
+            <a class="meet-link" href="https://meet.google.com/pzd-jtnd-imk" target="_blank">
+              &#127909; Vào Google Meet
+            </a>
+            <div class="notice-date" id="meet-date"></div>
+          </div>
+        </li>
+
+        <ul class="notice-list">
+          <li class="notice-item">
+            <div class="notice-icon">&#127881;</div>
+            <div class="notice-body">
+              <div class="notice-title">Khai giảng lớp Tiếng Nhật N5 – K1</div>
+              <div class="notice-desc">Buổi học đầu tiên vào <strong>tối ngày 18/06/2026</strong>. Các em chuẩn bị sách vở và có mặt đúng giờ nhé!</div>
+              <div class="notice-date">18/06/2026</div>
+            </div>
+          </li>
+          <li class="notice-item">
+            <div class="notice-icon">&#128197;</div>
+            <div class="notice-body">
+              <div class="notice-title">Lịch học: Thứ 2 · Thứ 4 · Thứ 6 — 18:00 – 19:30</div>
+              <div class="notice-desc">Vui lòng có mặt đúng giờ. Nếu vắng cần báo trước ít nhất 1 tiếng.</div>
+              <div class="notice-date">18/06/2026</div>
+            </div>
+          </li>
+          <li class="notice-item">
+            <div class="notice-icon">&#128279;</div>
+            <div class="notice-body">
+              <div class="notice-title">Link Google Meet cố định — mở lúc 17:50 mỗi buổi</div>
+              <div class="notice-desc">Link dùng chung cho tất cả các buổi học, không thay đổi.</div>
+              <div class="notice-date">18/06/2026</div>
+            </div>
+          </li>
+          <li class="notice-item">
+            <div class="notice-icon">&#128218;</div>
+            <div class="notice-body">
+              <div class="notice-title">Tuần này: Học bảng Hiragana</div>
+              <div class="notice-desc">Dùng tab <strong>あ Hiragana</strong> ở menu bên trái để xem bảng chữ. Bài tập sẽ được giao sau mỗi buổi.</div>
+              <div class="notice-date">18/06/2026</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== BÀI TẬP VỀ NHÀ ===== -->
+    <div id="tab-homework" class="panel">
+      <div class="page-title"><span>&#128221;</span> Bài Tập Về Nhà</div>
+      <div class="card">
+
+        <!-- Khoá cho đến 18:45 -->
+        <div id="hw-locked" class="hw-locked" style="display:none">
+          <div style="font-size:3rem;margin-bottom:12px">&#128274;</div>
+          <div style="font-size:1rem;font-weight:700;color:#9ca3af">Bài tập chưa được mở</div>
+          <div style="font-size:0.85rem;margin-top:6px;color:#b0b7c3">Giáo viên sẽ mở bài tập sau khi học được nửa buổi <strong>(18:45)</strong>.</div>
+        </div>
+
+        <!-- Hết hạn -->
+        <div id="hw-expired" style="display:none;text-align:center;padding:52px 20px">
+          <div style="font-size:3.5rem;margin-bottom:14px">&#128683;</div>
+          <div style="font-size:1.1rem;font-weight:700;color:#c1121f">Đã hết hạn nộp bài</div>
+          <div style="font-size:0.88rem;margin-top:8px;color:#9ca3af">Bài tập đã khoá sau Chủ Nhật tuần này.<br/>Liên hệ giáo viên nếu cần hỗ trợ.</div>
+        </div>
+
+        <!-- Nội dung bài tập (hiện lúc 18:45, khoá sau CN) -->
+        <div id="hw-content" style="display:none">
+
+          <!-- Header -->
+          <div class="hw-header">
+            <div class="hw-header-title">&#128218; Bài Tập Về Nhà Buổi 1</div>
+            <div class="hw-header-sub">Bảng Chữ Cái Hiragana Phần 1</div>
+            <div class="hw-goal">&#127919; Mục tiêu: Giúp các bạn phân biệt thật chắc các chữ cái đã học</div>
+          </div>
+
+          <!-- Deadline -->
+          <div class="hw-deadline">
+            &#128197; Hạn nộp bài: <span id="hw-deadline-date">Chủ Nhật tuần này</span>
+          </div>
+
+          <!-- 2 cột bài tập -->
+          <div class="hw-cols">
+
+            <!-- Phần A -->
+            <div class="hw-section">
+              <div class="hw-section-head">&#11088; A. Chọn chữ đúng theo cách đọc</div>
+              <div class="hw-section-body">
+                <div class="hw-row"><span class="hw-num">1)</span><span class="hw-rom">shi</span><span class="hw-arrow">→</span><span class="hw-opt"><span class="label">a.</span><span class="kana">し</span></span><span class="hw-opt"><span class="label">b.</span><span class="kana">す</span></span><span class="hw-opt"><span class="label">c.</span><span class="kana">さ</span></span></div>
+                <div class="hw-row"><span class="hw-num">2)</span><span class="hw-rom">o</span><span class="hw-arrow">→</span><span class="hw-opt"><span class="label">a.</span><span class="kana">お</span></span><span class="hw-opt"><span class="label">b.</span><span class="kana">あ</span></span><span class="hw-opt"><span class="label">c.</span><span class="kana">う</span></span></div>
+                <div class="hw-row"><span class="hw-num">3)</span><span class="hw-rom">ka</span><span class="hw-arrow">→</span><span class="hw-opt"><span class="label">a.</span><span class="kana">か</span></span><span class="hw-opt"><span class="label">b.</span><span class="kana">き</span></span><span class="hw-opt"><span class="label">c.</span><span class="kana">こ</span></span></div>
+                <div class="hw-row"><span class="hw-num">4)</span><span class="hw-rom">e</span><span class="hw-arrow">→</span><span class="hw-opt"><span class="label">a.</span><span class="kana">え</span></span><span class="hw-opt"><span class="label">b.</span><span class="kana">い</span></span><span class="hw-opt"><span class="label">c.</span><span class="kana">お</span></span></div>
+                <div class="hw-row"><span class="hw-num">5)</span><span class="hw-rom">su</span><span class="hw-arrow">→</span><span class="hw-opt"><span class="label">a.</span><span class="kana">す</span></span><span class="hw-opt"><span class="label">b.</span><span class="kana">そ</span></span><span class="hw-opt"><span class="label">c.</span><span class="kana">し</span></span></div>
+                <div class="hw-row"><span class="hw-num">6)</span><span class="hw-rom">i</span><span class="hw-arrow">→</span><span class="hw-opt"><span class="label">a.</span><span class="kana">い</span></span><span class="hw-opt"><span class="label">b.</span><span class="kana">え</span></span><span class="hw-opt"><span class="label">c.</span><span class="kana">き</span></span></div>
+                <div class="hw-row"><span class="hw-num">7)</span><span class="hw-rom">ko</span><span class="hw-arrow">→</span><span class="hw-opt"><span class="label">a.</span><span class="kana">こ</span></span><span class="hw-opt"><span class="label">b.</span><span class="kana">か</span></span><span class="hw-opt"><span class="label">c.</span><span class="kana">け</span></span></div>
+                <div class="hw-row"><span class="hw-num">8)</span><span class="hw-rom">sa</span><span class="hw-arrow">→</span><span class="hw-opt"><span class="label">a.</span><span class="kana">さ</span></span><span class="hw-opt"><span class="label">b.</span><span class="kana">せ</span></span><span class="hw-opt"><span class="label">c.</span><span class="kana">し</span></span></div>
+              </div>
+            </div>
+
+            <!-- Phần B -->
+            <div class="hw-section green">
+              <div class="hw-section-head">&#9998; B. Nối chữ với cách đọc</div>
+              <div class="hw-section-body">
+                <div class="hw-note">Trả lời theo mẫu: 1-B, 2-A...</div>
+                <div style="margin-top:10px">
+                  <div class="hw-match-row"><span class="hw-num">1)</span><span class="hw-match-jp">け</span><span style="flex:1"></span><span class="hw-match-ans">A. so</span></div>
+                  <div class="hw-match-row"><span class="hw-num">2)</span><span class="hw-match-jp">あ</span><span style="flex:1"></span><span class="hw-match-ans">B. ke</span></div>
+                  <div class="hw-match-row"><span class="hw-num">3)</span><span class="hw-match-jp">そ</span><span style="flex:1"></span><span class="hw-match-ans">C. a</span></div>
+                  <div class="hw-match-row"><span class="hw-num">4)</span><span class="hw-match-jp">う</span><span style="flex:1"></span><span class="hw-match-ans">D. ku</span></div>
+                  <div class="hw-match-row"><span class="hw-num">5)</span><span class="hw-match-jp">き</span><span style="flex:1"></span><span class="hw-match-ans">E. u</span></div>
+                  <div class="hw-match-row"><span class="hw-num">6)</span><span class="hw-match-jp">せ</span><span style="flex:1"></span><span class="hw-match-ans">F. ki</span></div>
+                  <div class="hw-match-row"><span class="hw-num">7)</span><span class="hw-match-jp">く</span><span style="flex:1"></span><span class="hw-match-ans">G. se</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /hw-cols -->
+
+          <!-- Khung làm bài -->
+          <div style="margin-top:24px;border:2px dashed #e63946;border-radius:14px;padding:20px 22px;background:#fff8f8">
+            <div style="font-weight:700;font-size:1rem;color:var(--red);margin-bottom:4px">&#9997; Làm bài tại đây</div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px">Điền đáp án vào từng ô bên dưới. Làm xong <strong>chụp màn hình và nộp cho giáo viên</strong> nhé!</div>
+
+            <!-- Phần A -->
+            <div style="font-weight:700;font-size:0.88rem;color:#1a5f7a;margin-bottom:10px">&#11088; Phần A — Chọn đáp án (a / b / c)</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:20px">
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">Câu 1</span><input type="text" maxlength="1" placeholder="a/b/c" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">Câu 2</span><input type="text" maxlength="1" placeholder="a/b/c" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">Câu 3</span><input type="text" maxlength="1" placeholder="a/b/c" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">Câu 4</span><input type="text" maxlength="1" placeholder="a/b/c" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">Câu 5</span><input type="text" maxlength="1" placeholder="a/b/c" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">Câu 6</span><input type="text" maxlength="1" placeholder="a/b/c" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">Câu 7</span><input type="text" maxlength="1" placeholder="a/b/c" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">Câu 8</span><input type="text" maxlength="1" placeholder="a/b/c" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+            </div>
+
+            <!-- Phần B -->
+            <div style="font-weight:700;font-size:0.88rem;color:#1a5c3a;margin-bottom:10px">&#9998; Phần B — Nối chữ (VD: 1-B, 2-A...)</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:20px">
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">1 –</span><input type="text" maxlength="2" placeholder="A-G" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">2 –</span><input type="text" maxlength="2" placeholder="A-G" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">3 –</span><input type="text" maxlength="2" placeholder="A-G" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">4 –</span><input type="text" maxlength="2" placeholder="A-G" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">5 –</span><input type="text" maxlength="2" placeholder="A-G" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">6 –</span><input type="text" maxlength="2" placeholder="A-G" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;min-width:28px;color:var(--muted)">7 –</span><input type="text" maxlength="2" placeholder="A-G" style="width:70px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;text-align:center;outline:none" onfocus="this.style.borderColor='#e63946'" onblur="this.style.borderColor='#e8eaef'"/></div>
+            </div>
+
+            <!-- Nhắc nộp bài -->
+            <div id="hw-submit-box" style="background:linear-gradient(135deg,#fff3cd,#fff8e1);border:1px solid #ffe082;border-radius:10px;padding:14px 16px;margin-top:16px">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                <div style="font-size:1.8rem">&#128247;</div>
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem;color:#856404">Làm xong → Chụp màn hình rồi bấm Nộp Bài</div>
+                  <div style="font-size:0.8rem;color:#a07800;margin-top:3px">Gửi ảnh chụp màn hình cho giáo viên qua Zalo / nhóm lớp trước <strong id="hw-deadline-date2"></strong>.</div>
+                </div>
+              </div>
+              <div style="text-align:center">
+                <button onclick="submitHomework()"
+                  style="padding:12px 36px;background:#e63946;color:#fff;border:none;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(230,57,70,.3)">
+                  &#10003; Nộp Bài
+                </button>
+              </div>
+            </div>
+
+            <!-- Trạng thái đã nộp (ẩn ban đầu) -->
+            <div id="hw-submitted-box" style="display:none;background:linear-gradient(135deg,#e8faf0,#d4f5e2);border:1px solid #a8e6cf;border-radius:10px;padding:20px 16px;margin-top:16px;text-align:center">
+              <div style="font-size:2.5rem;margin-bottom:8px">&#127881;</div>
+              <div style="font-weight:700;font-size:1rem;color:#1a5c3a;margin-bottom:4px">Bạn đã nộp bài thành công!</div>
+              <div style="font-size:0.83rem;color:#2d7a4a">Đừng quên gửi ảnh chụp màn hình cho giáo viên qua Zalo / nhóm lớp nhé.</div>
+              <div id="hw-submitted-time" style="font-size:0.75rem;color:#6b7280;margin-top:8px"></div>
+            </div>
+          </div>
+        </div><!-- /hw-content -->
+      </div>
+    </div>
+
+    <!-- ===== CHUẨN BỊ BÀI ===== -->
+    <div id="tab-prepare" class="panel">
+      <div class="page-title"><span>&#128196;</span> Chuẩn Bị Bài Theo Từng Buổi</div>
+      <div class="card">
+
+        <!-- Buổi 1 -->
+        <div class="session-block">
+          <div class="session-header">
+            <span class="session-num">Buổi 1</span>
+            <span class="session-date">18/06/2026 — Tối</span>
+            <span class="session-tag tag-upcoming">Sắp học</span>
+          </div>
+          <div class="session-body">
+            <ul class="prep-list">
+              <li class="prep-item">
+                <span class="prep-icon">&#9997;</span>
+                <span>Chuẩn bị <strong>tập và viết</strong> (bút chì hoặc bút bi) để luyện viết chữ trong buổi học.</span>
+              </li>
+              <li class="prep-item">
+                <span class="prep-icon">&#128064;</span>
+                <div>
+                  <span>Xem trước <strong>3 hàng chữ cái Hiragana đầu tiên</strong>:</span>
+                  <div class="kana-pills">
+                    <span class="kana-pill">あ い う え お</span>
+                    <span class="kana-pill">か き く け こ</span>
+                    <span class="kana-pill">さ し す せ そ</span>
+                  </div>
+                  <div class="kana-hint">Hàng あ (a·i·u·e·o) &nbsp;·&nbsp; Hàng か (ka·ki·ku·ke·ko) &nbsp;·&nbsp; Hàng さ (sa·shi·su·se·so)</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Buổi 2 -->
+        <div class="session-block">
+          <div class="session-header">
+            <span class="session-num">Buổi 2</span>
+            <span class="session-date">Chưa có lịch</span>
+            <span class="session-tag tag-pending">Chờ cập nhật</span>
+          </div>
+          <div class="session-body">
+            <div class="empty-state" style="padding:24px 0">
+              <div class="ei" style="font-size:2rem">&#128203;</div>
+              <div class="es">Chưa có nội dung chuẩn bị.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buổi 3 -->
+        <div class="session-block">
+          <div class="session-header">
+            <span class="session-num">Buổi 3</span>
+            <span class="session-date">Chưa có lịch</span>
+            <span class="session-tag tag-pending">Chờ cập nhật</span>
+          </div>
+          <div class="session-body">
+            <div class="empty-state" style="padding:24px 0">
+              <div class="ei" style="font-size:2rem">&#128203;</div>
+              <div class="es">Chưa có nội dung chuẩn bị.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== LUYỆN TẬP ===== -->
+    <div id="tab-quiz" class="panel">
+      <div class="page-title"><span>&#9999;</span> Luyện Tập</div>
+      <div class="card">
+        <div class="empty-state">
+          <div class="ei">&#9997;&#65039;</div>
+          <div class="et">Chưa có bài luyện tập</div>
+          <div class="es">Giáo viên sẽ mở bài luyện tập sau khi học xong từng buổi.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TÀI LIỆU ===== -->
+    <div id="tab-docs" class="panel">
+      <div class="page-title"><span>&#128194;</span> Tài Liệu</div>
+      <div class="card">
+        <div class="card-title"><span class="ct-icon">&#128196;</span> Tài liệu học tập</div>
+
+        <!-- ── Tài liệu luôn hiện ── -->
+        <div id="docs-free" style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">
+          <!-- Thêm tài liệu không giới hạn giờ vào đây -->
+          <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#b0b7c3;padding:2px 0">Tài liệu tự do</div>
+
+          <!-- Giáo trình Minna no Nihongo -->
+          <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:#fafbfd">
+            <div style="font-size:2rem;flex-shrink:0">&#128218;</div>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:0.95rem;color:var(--text);margin-bottom:3px">Giáo trình Minna no Nihongo</div>
+              <div style="font-size:0.82rem;color:var(--muted);line-height:1.5">Ss hy vọng bạn học sẽ hoàn thành toàn bộ chương trình tiếng Nhật từ sơ đến trung cấp với sự đồng đều tất cả các kỹ năng.</div>
+            </div>
+            <a href="https://drive.google.com/file/d/1Ababzjd49MQo3LimIFMGnhjAxSQrugLH/view?usp=sharing"
+               target="_blank"
+               style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--red);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.85rem;white-space:nowrap"
+               onmouseover="this.style.background='#c1121f'" onmouseout="this.style.background='#e63946'">
+              &#11015; Tải xuống
+            </a>
+          </div>
+
+          <!-- File nghe -->
+          <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:#fafbfd">
+            <div style="font-size:2rem;flex-shrink:0">&#127911;</div>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:0.95rem;color:var(--text);margin-bottom:3px">File nghe Minna no Nihongo</div>
+              <div style="font-size:0.82rem;color:var(--muted);line-height:1.5">Audio đi kèm giáo trình, dùng để luyện kỹ năng nghe.</div>
+            </div>
+            <a href="https://drive.google.com/file/d/1KGHo8GeGDjMIHsvXVDbmeU9yAzD5T_W1/view?usp=sharing"
+               target="_blank"
+               style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--red);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.85rem;white-space:nowrap"
+               onmouseover="this.style.background='#c1121f'" onmouseout="this.style.background='#e63946'">
+              &#11015; Tải xuống
+            </a>
+          </div>
+        </div>
+
+        <!-- ── Tài liệu mở sau 18:45 ── -->
+        <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#b0b7c3;padding:2px 0;margin-bottom:10px">Mở sau nửa buổi học (18:45)</div>
+
+        <!-- Thông báo chưa mở -->
+        <div id="docs-locked" class="empty-state" style="padding:28px 0">
+          <div class="ei" style="font-size:2.5rem">&#128274;</div>
+          <div class="et">Tài liệu chưa được mở</div>
+          <div class="es">Sẽ tự động hiện lúc <strong>18:45</strong> trong buổi học.</div>
+        </div>
+
+        <!-- Danh sách tài liệu có giờ (ẩn cho đến 18:45) -->
+        <div id="docs-list" style="display:none;flex-direction:column;gap:12px">
+
+          <!-- File 1 -->
+          <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:#fafbfd">
+            <div style="font-size:2rem;flex-shrink:0">&#128210;</div>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:0.95rem;color:var(--text);margin-bottom:3px">Tập viết bảng Hiragana</div>
+              <div style="font-size:0.82rem;color:var(--muted)">Các bạn tải file tập viết bảng Hiragana tại đây.</div>
+            </div>
+            <a href="https://drive.google.com/file/d/1JqgbYnWeFF9sxDHJtFw8ZFZ3P6HTVZwN/view?usp=sharing"
+               target="_blank"
+               style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--red);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.85rem;white-space:nowrap"
+               onmouseover="this.style.background='#c1121f'" onmouseout="this.style.background='#e63946'">
+              &#11015; Tải xuống
+            </a>
+          </div>
+
+          <!-- File 2 -->
+          <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:#fafbfd">
+            <div style="font-size:2rem;flex-shrink:0">&#128161;</div>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:0.95rem;color:var(--text);margin-bottom:3px">Mẹo nhớ bảng Hiragana</div>
+              <div style="font-size:0.82rem;color:var(--muted)">Các bạn tải file Mẹo nhớ bảng Hiragana tại đây.</div>
+            </div>
+            <a href="https://drive.google.com/file/d/1_PxrGJliIkjxWwmxXavN5-6YFLK1x7ey/view?usp=sharing"
+               target="_blank"
+               style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--red);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.85rem;white-space:nowrap"
+               onmouseover="this.style.background='#c1121f'" onmouseout="this.style.background='#e63946'">
+              &#11015; Tải xuống
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HIRAGANA ===== -->
+    <div id="tab-hiragana" class="panel">
+      <div class="page-title"><span>あ</span> Bảng Hiragana</div>
+      <div class="card">
+        <div class="card-title"><span class="ct-icon">&#128266;</span> 46 chữ cơ bản — nhấn để nghe phát âm</div>
+        <div class="kana-grid" id="hiragana-grid"></div>
+      </div>
+    </div>
+
+    <!-- ===== KATAKANA ===== -->
+    <div id="tab-katakana" class="panel">
+      <div class="page-title"><span>ア</span> Bảng Katakana</div>
+      <div class="card">
+        <div class="card-title"><span class="ct-icon">&#128266;</span> 46 chữ cơ bản — nhấn để nghe phát âm</div>
+        <div class="kana-grid" id="katakana-grid"></div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /app -->
+
+<footer style="
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 0.8rem;
+  color: var(--muted);
+">
+  &copy; 2026 Bản quyền thuộc về <strong style="color:var(--text)">Giáo viên Tr. Cường</strong> &mdash; Lớp Tiếng Nhật N5 K1
+</footer>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup-overlay" onclick="closePopup(event)">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopupDirect()">&#10005;</button>
+    <div class="popup-row-label" id="pop-row"></div>
+    <div class="popup-top">
+      <div class="popup-char" id="pop-char"></div>
+      <div class="stroke-box">
+        <div class="stroke-label">&#9999; Cách viết</div>
+        <div class="stroke-steps" id="pop-stroke-steps"></div>
+      </div>
+    </div>
+    <div class="popup-rom"  id="pop-rom"></div>
+    <div class="popup-type" id="pop-type"></div>
+    <div class="popup-siblings" id="pop-siblings"></div>
+    <button class="btn-listen" onclick="speakCurrent()">
+      &#128266; Nghe lại
+    </button>
+  </div>
+</div>
+
+<script>
+// Nhóm theo hàng: [tên hàng, [chữ, rom], ...]
+var hiraganaRows = [
+  ['Hàng あ (a)', [['\u3042','a'],['\u3044','i'],['\u3046','u'],['\u3048','e'],['\u304A','o']]],
+  ['Hàng か (ka)',[['\u304B','ka'],['\u304D','ki'],['\u304F','ku'],['\u3051','ke'],['\u3053','ko']]],
+  ['Hàng さ (sa)',[['\u3055','sa'],['\u3057','shi'],['\u3059','su'],['\u305B','se'],['\u305D','so']]],
+  ['Hàng た (ta)',[['\u305F','ta'],['\u3061','chi'],['\u3064','tsu'],['\u3066','te'],['\u3068','to']]],
+  ['Hàng な (na)',[['\u306A','na'],['\u306B','ni'],['\u306C','nu'],['\u306D','ne'],['\u306E','no']]],
+  ['Hàng は (ha)',[['\u306F','ha'],['\u3072','hi'],['\u3075','fu'],['\u3078','he'],['\u307B','ho']]],
+  ['Hàng ま (ma)',[['\u307E','ma'],['\u307F','mi'],['\u3080','mu'],['\u3081','me'],['\u3082','mo']]],
+  ['Hàng や (ya)',[['\u3084','ya'],['\u3086','yu'],['\u3088','yo']]],
+  ['Hàng ら (ra)',[['\u3089','ra'],['\u308A','ri'],['\u308B','ru'],['\u308C','re'],['\u308D','ro']]],
+  ['Hàng わ (wa)',[['\u308F','wa'],['\u3092','wo'],['\u3093','n']]]
+];
+var katakanaRows = [
+  ['Hàng ア (a)', [['\u30A2','a'],['\u30A4','i'],['\u30A6','u'],['\u30A8','e'],['\u30AA','o']]],
+  ['Hàng カ (ka)',[['\u30AB','ka'],['\u30AD','ki'],['\u30AF','ku'],['\u30B1','ke'],['\u30B3','ko']]],
+  ['Hàng サ (sa)',[['\u30B5','sa'],['\u30B7','shi'],['\u30B9','su'],['\u30BB','se'],['\u30BD','so']]],
+  ['Hàng タ (ta)',[['\u30BF','ta'],['\u30C1','chi'],['\u30C4','tsu'],['\u30C6','te'],['\u30C8','to']]],
+  ['Hàng ナ (na)',[['\u30CA','na'],['\u30CB','ni'],['\u30CC','nu'],['\u30CD','ne'],['\u30CE','no']]],
+  ['Hàng ハ (ha)',[['\u30CF','ha'],['\u30D2','hi'],['\u30D5','fu'],['\u30D8','he'],['\u30DB','ho']]],
+  ['Hàng マ (ma)',[['\u30DE','ma'],['\u30DF','mi'],['\u30E0','mu'],['\u30E1','me'],['\u30E2','mo']]],
+  ['Hàng ヤ (ya)',[['\u30E4','ya'],['\u30E6','yu'],['\u30E8','yo']]],
+  ['Hàng ラ (ra)',[['\u30E9','ra'],['\u30EA','ri'],['\u30EB','ru'],['\u30EC','re'],['\u30ED','ro']]],
+  ['Hàng ワ (wa)',[['\u30EF','wa'],['\u30F2','wo'],['\u30F3','n']]]
+];
+
+// Flatten để build grid (giữ nguyên thứ tự)
+var hiragana = hiraganaRows.reduce(function(a,r){ return a.concat(r[1]); }, []);
+var katakana = katakanaRows.reduce(function(a,r){ return a.concat(r[1]); }, []);
+
+// Map jp → {rom, rowLabel, siblings, type}
+var kanaMap = {};
+function indexRows(rows, type) {
+  rows.forEach(function(row) {
+    var label = row[0], chars = row[1];
+    chars.forEach(function(item) {
+      kanaMap[item[0]] = { rom: item[1], rowLabel: label, siblings: chars, type: type };
+    });
+  });
+}
+indexRows(hiraganaRows, 'Hiragana');
+indexRows(katakanaRows, 'Katakana');
+
+var currentPopChar = '';
+
+// Cách viết từng chữ Hiragana/Katakana (số nét và mô tả ngắn)
+var strokeGuide = {
+  // Hiragana
+  '\u3042':['Nét 1: Ngang trên','Nét 2: Cong trái xuống','Nét 3: Vòng tròn phải'],
+  '\u3044':['Nét 1: Cong trái xuống','Nét 2: Thẳng xuống, cong phải'],
+  '\u3046':['Nét 1: Ngang ngắn trên','Nét 2: Vòng tròn kép'],
+  '\u3048':['Nét 1: Ngang trên','Nét 2: Thẳng đứng giữa','Nét 3: Cong ngang dưới'],
+  '\u304A':['Nét 1: Ngang trên','Nét 2: Thẳng đứng','Nét 3: Vòng cong phải'],
+  '\u304B':['Nét 1: Ngang','Nét 2: Thẳng đứng cắt ngang','Nét 3: Cong xuống phải'],
+  '\u304D':['Nét 1: Ngang trên','Nét 2: Ngang dưới','Nét 3: Thẳng đứng','Nét 4: Cong phải'],
+  '\u304F':['Nét 1: Chéo xuống, cong lên'],
+  '\u3051':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Ngang ngắn phải'],
+  '\u3053':['Nét 1: Ngang trên','Nét 2: Cong xuống nối'],
+  '\u3055':['Nét 1: Ngang','Nét 2: Thẳng đứng qua ngang','Nét 3: Cong phải'],
+  '\u3057':['Nét 1: Cong dài xuống, móc phải'],
+  '\u3059':['Nét 1: Ngang','Nét 2: Cong xuống tròn'],
+  '\u305B':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Cong ngang cuối'],
+  '\u305D':['Nét 1: Ngang trên','Nét 2: Cong dài xuống'],
+  '\u305F':['Nét 1: Ngang','Nét 2: Thẳng đứng cắt','Nét 3: Cong phải','Nét 4: Chấm'],
+  '\u3061':['Nét 1: Ngang','Nét 2: Cong vòng tròn'],
+  '\u3064':['Nét 1: Ba nét cong song song'],
+  '\u3066':['Nét 1: Ngang','Nét 2: Cong móc phải'],
+  '\u3068':['Nét 1: Thẳng đứng','Nét 2: Cong ngang phải'],
+  '\u306A':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Vòng tròn phải','Nét 4: Chéo'],
+  '\u306B':['Nét 1: Ngang trên','Nét 2: Thẳng đứng','Nét 3: Ngang ngắn phải'],
+  '\u306C':['Nét 1: Ngang','Nét 2: Cong tròn nối lại'],
+  '\u306D':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Cong phức tạp'],
+  '\u306E':['Nét 1: Cong vòng đơn giản'],
+  '\u306F':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Cong phải'],
+  '\u3072':['Nét 1: Ngang trên','Nét 2: Cong dài móc'],
+  '\u3075':['Nét 1: Ngang','Nét 2: Cong tròn dưới'],
+  '\u3078':['Nét 1: Chéo lên, cong xuống'],
+  '\u307B':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Cong trái','Nét 4: Cong phải'],
+  '\u307E':['Nét 1: Ngang trên','Nét 2: Ngang dưới móc','Nét 3: Vòng nhỏ'],
+  '\u307F':['Nét 1: Cong trên','Nét 2: Cong dài xuống'],
+  '\u3080':['Nét 1: Ngang','Nét 2: Cong vòng tròn dưới'],
+  '\u3081':['Nét 1: Ngang trên','Nét 2: Cong xuống vòng'],
+  '\u3082':['Nét 1: Ngang trên','Nét 2: Ngang dưới','Nét 3: Thẳng cong xuống'],
+  '\u3084':['Nét 1: Cong trái','Nét 2: Thẳng đứng','Nét 3: Ngang nối'],
+  '\u3086':['Nét 1: Ngang trên','Nét 2: Cong vòng dưới'],
+  '\u3088':['Nét 1: Ngang trên','Nét 2: Ngang dưới','Nét 3: Thẳng đứng cong'],
+  '\u3089':['Nét 1: Ngang','Nét 2: Cong xuống móc'],
+  '\u308A':['Nét 1: Thẳng đứng ngắn','Nét 2: Cong dài xuống'],
+  '\u308B':['Nét 1: Ngang','Nét 2: Cong vòng phức tạp'],
+  '\u308C':['Nét 1: Ngang','Nét 2: Thẳng xuống','Nét 3: Cong ngang'],
+  '\u308D':['Nét 1: Ngang trên','Nét 2: Cong vòng kín'],
+  '\u308F':['Nét 1: Ngang trên','Nét 2: Cong xuống trái'],
+  '\u3092':['Nét 1: Ngang trên','Nét 2: Cong trái','Nét 3: Thẳng xuống'],
+  '\u3093':['Nét 1: Ngang ngắn','Nét 2: Cong xuống móc phải'],
+  // Katakana
+  '\u30A2':['Nét 1: Ngang','Nét 2: Chéo xuống trái','Nét 3: Chéo xuống phải'],
+  '\u30A4':['Nét 1: Chéo ngắn xuống phải','Nét 2: Thẳng đứng dài'],
+  '\u30A6':['Nét 1: Ngang trên','Nét 2: Thẳng đứng','Nét 3: Ngang dưới'],
+  '\u30A8':['Nét 1: Ngang trên','Nét 2: Thẳng đứng giữa','Nét 3: Ngang dưới'],
+  '\u30AA':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Chéo cong'],
+  '\u30AB':['Nét 1: Ngang','Nét 2: Thẳng đứng cắt ngang','Nét 3: Chéo xuống'],
+  '\u30AD':['Nét 1: Ngang trên','Nét 2: Ngang dưới','Nét 3: Thẳng đứng cắt'],
+  '\u30AF':['Nét 1: Chéo ngắn trên','Nét 2: Chéo dài xuống'],
+  '\u30B1':['Nét 1: Ngang trên','Nét 2: Thẳng đứng','Nét 3: Chéo trái'],
+  '\u30B3':['Nét 1: Ngang trên','Nét 2: Ngang dưới nối'],
+  '\u30B5':['Nét 1: Ngang trên','Nét 2: Chéo cắt ngang','Nét 3: Thẳng đứng'],
+  '\u30B7':['Nét 1: Hai nét ngắn','Nét 2: Cong dài'],
+  '\u30B9':['Nét 1: Ngang ngắn','Nét 2: Cong vòng'],
+  '\u30BB':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Ngang cuối'],
+  '\u30BD':['Nét 1: Chéo ngắn','Nét 2: Cong dài'],
+  '\u30BF':['Nét 1: Ngang trên','Nét 2: Thẳng đứng cắt','Nét 3: Chéo xuống phải'],
+  '\u30C1':['Nét 1: Ngang trên','Nét 2: Chéo cắt ngang','Nét 3: Cong tròn'],
+  '\u30C4':['Nét 1: Ba chéo song song'],
+  '\u30C6':['Nét 1: Ngang','Nét 2: Cong phải'],
+  '\u30C8':['Nét 1: Thẳng đứng','Nét 2: Chéo phải'],
+  '\u30CA':['Nét 1: Chéo trái','Nét 2: Chéo phải cắt'],
+  '\u30CB':['Nét 1: Ngang trên','Nét 2: Thẳng đứng','Nét 3: Ngang dưới'],
+  '\u30CC':['Nét 1: Ngang','Nét 2: Cong tròn'],
+  '\u30CD':['Nét 1: Chéo','Nét 2: Cong phức tạp'],
+  '\u30CE':['Nét 1: Chéo đơn'],
+  '\u30CF':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Chéo phải'],
+  '\u30D2':['Nét 1: Thẳng đứng trái','Nét 2: Cong phải'],
+  '\u30D5':['Nét 1: Ngang','Nét 2: Cong hai chiều'],
+  '\u30D8':['Nét 1: Chéo lên, gấp xuống'],
+  '\u30DB':['Nét 1: Ngang','Nét 2: Thẳng đứng','Nét 3: Chéo trái','Nét 4: Chéo phải'],
+  '\u30DE':['Nét 1: Ngang trên','Nét 2: Ngang dưới','Nét 3: Chéo cắt'],
+  '\u30DF':['Nét 1: Ngang ngắn','Nét 2: Cong chéo'],
+  '\u30E0':['Nét 1: Chéo ngắn','Nét 2: Cong vòng'],
+  '\u30E1':['Nét 1: Chéo trái','Nét 2: Ngang','Nét 3: Chéo phải xuống'],
+  '\u30E2':['Nét 1: Ngang trên','Nét 2: Ngang giữa','Nét 3: Thẳng đứng'],
+  '\u30E4':['Nét 1: Chéo trái','Nét 2: Thẳng đứng','Nét 3: Ngang'],
+  '\u30E6':['Nét 1: Ngang trên gấp','Nét 2: Cong dưới'],
+  '\u30E8':['Nét 1: Ngang trên','Nét 2: Ngang dưới','Nét 3: Thẳng đứng'],
+  '\u30E9':['Nét 1: Ngang','Nét 2: Chéo xuống'],
+  '\u30EA':['Nét 1: Thẳng ngắn','Nét 2: Thẳng dài'],
+  '\u30EB':['Nét 1: Chéo trái','Nét 2: Chéo phải nối'],
+  '\u30EC':['Nét 1: Ngang','Nét 2: Chéo xuống'],
+  '\u30ED':['Nét 1: Ngang trên','Nét 2: Thẳng đứng','Nét 3: Ngang dưới'],
+  '\u30EF':['Nét 1: Ngang','Nét 2: Chéo xuống trái'],
+  '\u30F2':['Nét 1: Ngang trên','Nét 2: Chéo trái','Nét 3: Thẳng đứng'],
+  '\u30F3':['Nét 1: Chéo ngắn','Nét 2: Cong móc phải']
+};
+
+function openPopup(jp) {
+  var info = kanaMap[jp];
+  if (!info) return;
+  currentPopChar = jp;
+  document.getElementById('pop-row').textContent  = info.rowLabel;
+  document.getElementById('pop-char').textContent = jp;
+  document.getElementById('pop-rom').textContent  = info.rom;
+  document.getElementById('pop-type').textContent = info.type;
+
+  // Cách viết
+  var stepsEl = document.getElementById('pop-stroke-steps');
+  stepsEl.innerHTML = '';
+  var steps = strokeGuide[jp] || ['Xem hướng dẫn trong sách giáo khoa'];
+  steps.forEach(function(s, i) {
+    var div = document.createElement('div');
+    div.className = 'stroke-step';
+    div.innerHTML = '<span class="stroke-num">'+(i+1)+'</span><span>'+s+'</span>';
+    stepsEl.appendChild(div);
+  });
+
+  // Siblings
+  var sibEl = document.getElementById('pop-siblings');
+  sibEl.innerHTML = '';
+  info.siblings.forEach(function(s) {
+    var div = document.createElement('div');
+    div.className = 'sib-cell' + (s[0] === jp ? ' current' : '');
+    div.innerHTML = '<span class="sj">'+s[0]+'</span><span class="sr">'+s[1]+'</span>';
+    div.addEventListener('click', function(){ openPopup(s[0]); });
+    sibEl.appendChild(div);
+  });
+
+  document.getElementById('popup-overlay').classList.add('open');
+  speak(jp);
+}
+
+function speakCurrent() { speak(currentPopChar); }
+
+function closePopup(e) {
+  if (e.target === document.getElementById('popup-overlay'))
+    document.getElementById('popup-overlay').classList.remove('open');
+}
+function closePopupDirect() {
+  document.getElementById('popup-overlay').classList.remove('open');
+}
+// ESC key
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') document.getElementById('popup-overlay').classList.remove('open');
+});
+
+function buildGrid(data, id) {
+  var el = document.getElementById(id);
+  data.forEach(function(item) {
+    var cell = document.createElement('div');
+    cell.className = 'kana-cell';
+    cell.innerHTML = '<span class="jp">'+item[0]+'</span><span class="rom">'+item[1]+'</span>';
+    cell.addEventListener('click', function(){ openPopup(item[0]); });
+    el.appendChild(cell);
+  });
+}
+
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.volume = 1;
+  u.rate = 0.85;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+function showTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-btn, .tab-m').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function checkMeetTime() {
+  var now = new Date();
+  var h = now.getHours(), m = now.getMinutes();
+
+  // Google Meet: hiện 17:50 → 19:30
+  var el = document.getElementById('meet-notice');
+  var showMeet = (h === 17 && m >= 50) || h === 18 || (h === 19 && m <= 30);
+  el.style.display = showMeet ? 'flex' : 'none';
+  if (showMeet) {
+    var d = now.getDate().toString().padStart(2,'0');
+    var mo = (now.getMonth()+1).toString().padStart(2,'0');
+    document.getElementById('meet-date').textContent = d+'/'+mo+'/'+now.getFullYear();
+  }
+
+  // Tài liệu: hiện từ 18:45 (nửa buổi) trở đi
+  var showDocs = (h === 18 && m >= 45) || h === 19 || h >= 20;
+  document.getElementById('docs-locked').style.display = showDocs ? 'none' : 'block';
+  document.getElementById('docs-list').style.display   = showDocs ? 'flex'  : 'none';
+
+  // Bài tập về nhà: mở 18:45 → hết hạn sau 23:59 Chủ Nhật
+  var hwLocked  = document.getElementById('hw-locked');
+  var hwContent = document.getElementById('hw-content');
+  var hwExpired = document.getElementById('hw-expired');
+  if (hwLocked && hwContent && hwExpired) {
+    // Tính Chủ Nhật tuần này 23:59:59
+    var day2 = now.getDay();
+    var diffSun = day2 === 0 ? 0 : 7 - day2;
+    var deadline = new Date(now);
+    deadline.setDate(now.getDate() + diffSun);
+    deadline.setHours(23, 59, 59, 0);
+
+    var expired = now > deadline;
+    // Chưa mở (trước 18:45 và chưa hết hạn)
+    var notYet = !showDocs && !expired;
+
+    hwLocked.style.display  = notYet  ? 'block' : 'none';
+    hwContent.style.display = (!notYet && !expired) ? 'block' : 'none';
+    hwExpired.style.display = expired ? 'block' : 'none';
+  }
+}
+
+buildGrid(hiragana, 'hiragana-grid');
+buildGrid(katakana, 'katakana-grid');
+checkMeetTime();
+setInterval(checkMeetTime, 30000);
+
+// ========================
+// NỘP BÀI
+// ========================
+function lockHomework(submittedTime) {
+  // Khoá tất cả ô input trong khung bài tập
+  var inputs = document.querySelectorAll('#hw-content input');
+  inputs.forEach(function(inp) {
+    inp.disabled = true;
+    inp.style.background = '#f0f0f0';
+    inp.style.color = '#888';
+    inp.style.cursor = 'not-allowed';
+  });
+  // Ẩn nút nộp, hiện banner đã nộp
+  var submitBox   = document.getElementById('hw-submit-box');
+  var submittedBox = document.getElementById('hw-submitted-box');
+  var timeEl      = document.getElementById('hw-submitted-time');
+  if (submitBox)    submitBox.style.display   = 'none';
+  if (submittedBox) submittedBox.style.display = 'block';
+  if (timeEl && submittedTime) timeEl.textContent = 'Đã nộp lúc: ' + submittedTime;
+}
+
+function submitHomework() {
+  // Kiểm tra đã điền ít nhất 1 ô
+  var inputs  = document.querySelectorAll('#hw-content input');
+  var filled  = Array.from(inputs).filter(function(i){ return i.value.trim() !== ''; }).length;
+  if (filled === 0) {
+    alert('Bạn chưa điền đáp án câu nào. Hãy làm bài trước khi nộp nhé!');
+    return;
+  }
+  if (!confirm('Bạn có chắc muốn nộp bài không?\nSau khi nộp sẽ không sửa được nữa!')) return;
+
+  // Lưu đáp án + thời gian vào localStorage
+  var answers = {};
+  inputs.forEach(function(inp, i){ answers['hw_ans_' + i] = inp.value; });
+  var now   = new Date();
+  var timeStr = now.getDate().toString().padStart(2,'0') + '/' +
+                (now.getMonth()+1).toString().padStart(2,'0') + '/' +
+                now.getFullYear() + ' ' +
+                now.getHours().toString().padStart(2,'0') + ':' +
+                now.getMinutes().toString().padStart(2,'0');
+  localStorage.setItem('hw_submitted', '1');
+  localStorage.setItem('hw_submitted_time', timeStr);
+  localStorage.setItem('hw_answers', JSON.stringify(answers));
+
+  lockHomework(timeStr);
+}
+
+// Khôi phục trạng thái khi load lại trang
+(function restoreHomework() {
+  if (localStorage.getItem('hw_submitted') !== '1') return;
+  // Chờ hw-content hiện ra rồi mới restore
+  var tries = 0;
+  var iv = setInterval(function() {
+    var inputs = document.querySelectorAll('#hw-content input');
+    if (inputs.length === 0) { if (++tries > 40) clearInterval(iv); return; }
+    clearInterval(iv);
+    // Điền lại đáp án cũ
+    var saved = JSON.parse(localStorage.getItem('hw_answers') || '{}');
+    inputs.forEach(function(inp, i){
+      if (saved['hw_ans_' + i] !== undefined) inp.value = saved['hw_ans_' + i];
+    });
+    lockHomework(localStorage.getItem('hw_submitted_time'));
+  }, 200);
+})();
+
+// Tính ngày Chủ Nhật tuần này
+(function() {
+  var el = document.getElementById('hw-deadline-date');
+  if (!el) return;
+  var now = new Date();
+  var day = now.getDay();
+  var diff = day === 0 ? 0 : 7 - day;
+  var sun = new Date(now);
+  sun.setDate(now.getDate() + diff);
+  var d  = sun.getDate().toString().padStart(2,'0');
+  var mo = (sun.getMonth()+1).toString().padStart(2,'0');
+  var txt = 'Ch\u1ee7 Nh\u1eadt ' + d + '/' + mo + '/' + sun.getFullYear();
+  el.textContent = txt;
+  var el2 = document.getElementById('hw-deadline-date2');
+  if (el2) el2.textContent = txt;
+})();
+</script>
+</body>
+</html>
